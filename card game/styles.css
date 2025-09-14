@@ -1,0 +1,77 @@
+body {
+    margin: 0;
+    font-family: sans-serif;
+    background-color: #3d6b3d; 
+    overflow: hidden; 
+}
+
+#card-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+}
+
+.card {
+    position: absolute;
+    width: 100px; 
+    height: 140px;
+    top: 20px;
+    left: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    background-size: contain;
+    background-repeat: no-repeat;
+    cursor: grab;
+    user-select: none; 
+    transition: transform 0.15s ease-out, box-shadow 0.15s ease-out;
+}
+
+.card.dragging {
+    cursor: grabbing;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+    transform: scale(1.05); 
+}
+#info-box {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background-color: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    z-index: 1000; /* Ensure it's on top of cards */
+    display: none; /* Hidden by default */
+    width: 250px;
+    font-family: monospace;
+}
+
+#info-box.visible {
+    display: block; /* This class makes it visible */
+}
+
+#info-box h4 {
+    margin-top: 0;
+    border-bottom: 1px solid #555;
+    padding-bottom: 5px;
+}
+
+#info-box table {
+    width: 100%;
+}
+
+#info-box td {
+    padding: 4px 0;
+}
+
+#info-box td:first-child {
+    font-weight: bold;
+    width: 50px; /* Gives the labels a fixed width */
+}
+
+#info-box small {
+    display: block;
+    text-align: center;
+    margin-top: 10px;
+    color: #999;
+}
